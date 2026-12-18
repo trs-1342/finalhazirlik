@@ -20,34 +20,51 @@ function spread(q: McqQuestion): McqQuestion {
   return { ...q, options, answer: target };
 }
 const mcq = (q: Parameters<typeof make>[1]) => spread(make("algoritma", q));
-// Drive'daki güncel deneme kâğıtlarından gelen sorular: şık sırası kâğıttakiyle aynı kalsın.
+// Şık sırası yazıldığı gibi kalan sorular.
 const mcqAsIs = (q: Parameters<typeof make>[1]) => make("algoritma", q);
 
 const GRAPH2 = `Yönsüz graf
 Kenarlar: A–B, A–C, B–D, C–D, D–E
 (Komşular alfabetik sırayla ziyaret edilir.)`;
 
-const BUBBLE = `ALGO(A, n)                     ▷ A[0..n−1]
-  for i ← 1 to n − 1
-      degisti ← false
-      for j ← 0 to n − i − 1
-          if A[j] > A[j + 1]
-              A[j] ↔ A[j + 1]
-              degisti ← true
-      if degisti = false
-          return`;
+const BUBBLE = `static void algo(int[] A) {
+    int n = A.length;
+    for (int i = 1; i <= n - 1; i++) {
+        boolean degisti = false;
+        for (int j = 0; j < n - i; j++) {
+            if (A[j] > A[j + 1]) {
+                int gecici = A[j];
+                A[j] = A[j + 1];
+                A[j + 1] = gecici;
+                degisti = true;
+            }
+        }
+        if (!degisti) {
+            return;
+        }
+    }
+}`;
 
-const COUNTING = `SAY(A, n, k)                   ▷ A[0..n−1], değerler 0..k
-  C[0..k] ← 0
-  for j ← 0 to n − 1
-      C[A[j]] ← C[A[j]] + 1
-  for i ← 1 to k
-      C[i] ← C[i] + C[i − 1]
-  for j ← n − 1 downto 0
-      B[C[A[j]] − 1] ← A[j]
-      C[A[j]] ← C[A[j]] − 1
+const COUNTING = `// A: giriş, B: sayma dizisi, C: çıkış (slayttaki adlar)
+static int[] say(int[] A, int k) {
+    int n = A.length;
+    int[] B = new int[k + 1];
+    int[] C = new int[n];
+    for (int j = 0; j < n; j++) {
+        B[A[j]]++;
+    }
+    for (int i = 1; i <= k; i++) {
+        B[i] = B[i] + B[i - 1];
+    }
+    for (int j = n - 1; j >= 0; j--) {
+        C[B[A[j]] - 1] = A[j];
+        B[A[j]]--;
+    }
+    return C;
+}
 
-Girdi: A = 2 5 3 0 2 3 0 3, k = 5`;
+int[] A = {2, 5, 3, 0, 2, 3, 0, 3};
+int[] sonuc = say(A, 5);`;
 
 const GRAPH = `Düğümler: A, B, C, D, E, F
 Kenarlar: A–B, A–C, B–D, C–D, C–E, D–F
@@ -62,16 +79,16 @@ export const algoritmaEkGroups: QuestionGroup[] = [
     id: "alg-g9",
     course: "algoritma",
     linked: false,
-    title: "Verilen algoritma: ALGO",
-    intro: "Aşağıdaki algoritmayı incele ve beş soruyu cevapla (sınavdaki “bir algoritma verip 5 soru” formatı).",
+    title: "Verilen algoritma: algo metodu",
+    intro: "Aşağıdaki Java metodunu incele ve beş soruyu cevapla (sınavdaki “bir algoritma verip 5 soru” formatı).",
     code: BUBBLE,
   },
   {
     id: "alg-g10",
     course: "algoritma",
     linked: true,
-    title: "Verilen algoritma: SAY",
-    intro: "Aşağıdaki algoritmayı verilen girdi için adım adım izle. Sorular sırayla birbirinin üzerine kurulu.",
+    title: "Verilen algoritma: say metodu",
+    intro: "Aşağıdaki Java metodunu verilen girdi için adım adım izle. Sorular sırayla birbirinin üzerine kurulu.",
     code: COUNTING,
   },
   {
@@ -117,13 +134,13 @@ export const algoritmaEkGroups: QuestionGroup[] = [
 
 export const algoritmaEkQuestions: McqQuestion[] = [
   // -------------------------------------------------------------------------
-  // Verilen algoritma: ALGO (bubble sort, erken çıkışlı)
+  // Verilen algoritma: algo (bubble sort, erken çıkışlı)
   // -------------------------------------------------------------------------
   mcq({
     id: "alg-501",
     groupId: "alg-g9",
     topic: "mantik",
-    prompt: "ALGO ne yapar?",
+    prompt: "algo metodu ne yapar?",
     options: [
       "Diziyi küçükten büyüğe sıralar (bubble sort).",
       "Dizideki en büyük elemanı bulur ama sıralamaz.",
@@ -147,7 +164,7 @@ export const algoritmaEkQuestions: McqQuestion[] = [
     id: "alg-503",
     groupId: "alg-g9",
     topic: "durum",
-    prompt: "ALGO için en iyi durum hangi girdide oluşur ve süresi nedir?",
+    prompt: "algo için en iyi durum hangi girdide oluşur ve süresi nedir?",
     options: [
       "Dizi zaten sıralıyken; ilk turda hiç değişim olmaz, n − 1 karşılaştırma: Θ(n).",
       "Dizi ters sıralıyken; Θ(n).",
@@ -162,7 +179,7 @@ export const algoritmaEkQuestions: McqQuestion[] = [
     id: "alg-504",
     groupId: "alg-g9",
     topic: "durum",
-    prompt: "ALGO için en kötü durum hangisidir?",
+    prompt: "algo için en kötü durum hangisidir?",
     options: [
       "Ters sıralı dizi; n(n − 1)/2 karşılaştırma, Θ(n²).",
       "Sıralı dizi; Θ(n²).",
@@ -177,9 +194,9 @@ export const algoritmaEkQuestions: McqQuestion[] = [
     id: "alg-505",
     groupId: "alg-g9",
     topic: "karsilastirma",
-    prompt: "ALGO için hangisi doğrudur?",
+    prompt: "algo için hangisi doğrudur?",
     options: [
-      "Kararlıdır ve yerinde çalışır; A[j] > A[j+1] yerine ≥ yazılsaydı kararlılık bozulurdu.",
+      "Kararlıdır ve yerinde çalışır; A[j] > A[j + 1] yerine A[j] >= A[j + 1] yazılsaydı kararlılık bozulurdu.",
       "Kararsızdır çünkü eşit elemanları yer değiştirir.",
       "Ek dizi kullandığı için yerinde değildir.",
       "Kararlıdır ama Θ(n) ek bellek ister.",
@@ -190,22 +207,22 @@ export const algoritmaEkQuestions: McqQuestion[] = [
   }),
 
   // -------------------------------------------------------------------------
-  // Verilen algoritma: SAY (counting sort)
+  // Verilen algoritma: say (counting sort)
   // -------------------------------------------------------------------------
   mcq({
     id: "alg-511",
     groupId: "alg-g10",
     topic: "dogrusal-siralama",
-    prompt: "SAY hangi sıralama algoritmasıdır?",
+    prompt: "say metodu hangi sıralama algoritmasıdır?",
     options: ["Counting sort", "Radix sort", "Merge sort", "Heap sort", "Insertion sort"],
     answer: "A",
-    explanation: "Karşılaştırma yapmaz; her değerin kaç kez geçtiğini C dizisinde sayar.",
+    explanation: "Karşılaştırma yapmaz; her değerin kaç kez geçtiğini B dizisinde sayar.",
   }),
   mcq({
     id: "alg-512",
     groupId: "alg-g10",
     topic: "dogrusal-siralama",
-    prompt: "İlk döngü bitince C[0..5] (frekanslar) nedir?",
+    prompt: "İlk döngü bitince B[0..5] (frekanslar) nedir?",
     options: ["2 0 2 3 0 1", "2 2 4 7 7 8", "0 2 2 3 0 1", "2 0 3 2 0 1", "1 0 2 3 0 2"],
     answer: "A",
     explanation: "0 iki kez, 2 iki kez, 3 üç kez, 5 bir kez geçiyor; 1 ve 4 hiç yok.",
@@ -214,7 +231,7 @@ export const algoritmaEkQuestions: McqQuestion[] = [
     id: "alg-513",
     groupId: "alg-g10",
     topic: "dogrusal-siralama",
-    prompt: "İkinci döngü bitince C[0..5] (kümülatif) nedir?",
+    prompt: "İkinci döngü bitince B[0..5] (kümülatif) nedir?",
     options: ["2 2 4 7 7 8", "2 0 2 3 0 1", "2 2 4 7 8 8", "0 2 2 4 7 7", "2 4 6 9 9 10"],
     answer: "A",
     explanation: "Her hücreye kendinden öncekilerin toplamı eklenir: 2, 2+0, 2+2, 4+3, 7+0, 7+1.",
@@ -223,21 +240,21 @@ export const algoritmaEkQuestions: McqQuestion[] = [
     id: "alg-514",
     groupId: "alg-g10",
     topic: "dogrusal-siralama",
-    prompt: "Son döngüde ilk işlenen eleman A[7] = 3'tür. B dizisinin hangi indeksine yazılır?",
+    prompt: "Son döngüde ilk işlenen eleman A[7] = 3'tür. C dizisinin hangi indeksine yazılır?",
     options: ["6", "7", "3", "4", "5"],
     answer: "A",
-    explanation: "Kümülatif C[3] = 7 → B[7 − 1] = B[6]. Sonra C[3] 6 olur.",
+    explanation: "Kümülatif B[3] = 7 → C[7 − 1] = C[6]. Sonra B[3] 6 olur.",
   }),
   mcq({
     id: "alg-515",
     groupId: "alg-g10",
     topic: "dogrusal-siralama",
-    prompt: "SAY'ın süresi nedir ve son döngü neden sondan başa doğru gider?",
+    prompt: "say metodunun süresi nedir ve son döngü neden sondan başa doğru gider?",
     options: [
       "Θ(n + k); eşit değerlerin giriş sırası korunsun (kararlılık) diye.",
       "Θ(n lg n); daha hızlı olsun diye.",
-      "Θ(n²); B dizisi taşmasın diye.",
-      "Θ(k); C dizisi bozulmasın diye.",
+      "Θ(n²); C dizisi taşmasın diye.",
+      "Θ(k); B dizisi bozulmasın diye.",
       "Θ(n + k); sıranın önemi yoktur.",
     ],
     answer: "A",
@@ -500,7 +517,7 @@ export const algoritmaEkQuestions: McqQuestion[] = [
   mcq({
     id: "alg-562",
     topic: "heap",
-    prompt: "Aşağıdakilerden hangisi bir min-heap'tir (1 tabanlı)?",
+    prompt: "Aşağıdakilerden hangisi bir min-heap'tir?",
     options: ["1 3 2 7 5 4", "1 3 2 0 5", "2 1 3", "9 7 8", "1 4 2 3 5 0"],
     answer: "A",
     explanation: "1 ≤ 3, 2; 3 ≤ 7, 5; 2 ≤ 4. Diğerlerinde bir çocuk ebeveyninden küçük (0, 1, 0) ya da dizi max-heap.",
@@ -511,7 +528,7 @@ export const algoritmaEkQuestions: McqQuestion[] = [
     prompt: "5 3 8 1 2 dizisinden BuildHeap ile min-heap kurulunca sonuç nedir?",
     options: ["1 2 8 3 5", "1 3 2 5 8", "1 2 3 5 8", "1 5 8 3 2", "2 1 8 3 5"],
     answer: "A",
-    explanation: "i = 2: 3 ile en küçük çocuğu 1 → 5 1 8 3 2. i = 1: 5 ile 1 → 1 5 8 3 2, sonra 5 ile en küçük çocuğu 2 → 1 2 8 3 5.",
+    explanation: "Java'da i = n/2 − 1 = 1'den 0'a. i = 1: 3 ile en küçük çocuğu 1 → 5 1 8 3 2. i = 0: 5 ile 1 → 1 5 8 3 2, sonra 5 ile en küçük çocuğu 2 → 1 2 8 3 5.",
   }),
   mcq({
     id: "alg-564",
@@ -582,10 +599,10 @@ export const algoritmaEkQuestions: McqQuestion[] = [
   mcq({
     id: "alg-575",
     topic: "karsilastirma",
-    prompt: "Adım: 3 7 1 6 2 5 4 → 3 1 2 4 7 5 6. Bir eleman seçildi; ondan küçükler sola, büyükler sağa toplandı. Hangi algoritmanın adımı?",
+    prompt: "Adım: 3 7 1 6 2 5 4 → 2 1 3 6 7 5 4. Bir eleman seçildi; ondan küçükler sola, büyükler sağa toplandı. Hangi algoritmanın adımı?",
     options: ["Quicksort (bölümleme)", "Merge sort (birleştirme)", "Heap sort (heapify)", "Insertion sort", "Radix sort"],
     answer: "A",
-    explanation: "Pivot (4) etrafında bölümleme: quicksort'un tek adımı. Pivot son yerine yerleşir.",
+    explanation: "İlk eleman (3) pivot alınarak bölümleme yapılmış: quicksort'un tek adımı. Pivot son yerine yerleşir.",
   }),
 
   // -------------------------------------------------------------------------
@@ -594,11 +611,15 @@ export const algoritmaEkQuestions: McqQuestion[] = [
   mcq({
     id: "alg-581",
     topic: "durum",
-    prompt: "Aşağıdaki fonksiyon için en iyi ve en kötü durum hangisidir?",
-    code: `int ara(int A[], int n, int x)
-    for (i = 0; i < n; i++)
-        if (A[i] == x) return i
-    return -1`,
+    prompt: "Yukarıdaki metot için en iyi ve en kötü durum hangisidir?",
+    code: `static int ara(int[] A, int n, int x) {
+    for (int i = 0; i < n; i++) {
+        if (A[i] == x) {
+            return i;
+        }
+    }
+    return -1;
+}`,
     options: [
       "En iyi: x ilk elemansa Θ(1). En kötü: x sondaysa ya da yoksa Θ(n).",
       "En iyi ve en kötü: Θ(n).",
@@ -612,11 +633,13 @@ export const algoritmaEkQuestions: McqQuestion[] = [
   mcq({
     id: "alg-582",
     topic: "durum",
-    prompt: "Aşağıdaki kod için en iyi ve en kötü durum hakkında hangisi doğrudur?",
-    code: `toplam = 0
-for (i = 0; i < n; i++)
-    for (j = 0; j < n; j++)
-        toplam = toplam + A[i] * A[j]`,
+    prompt: "Yukarıdaki kod için en iyi ve en kötü durum hakkında hangisi doğrudur?",
+    code: `int toplam = 0;
+for (int i = 0; i < n; i++) {
+    for (int j = 0; j < n; j++) {
+        toplam = toplam + A[i] * A[j];
+    }
+}`,
     options: [
       "Erken çıkış yok; en iyi ve en kötü durum aynı: Θ(n²).",
       "En iyi Θ(n), en kötü Θ(n²).",
@@ -638,12 +661,17 @@ for (i = 0; i < n; i++)
   mcq({
     id: "alg-584",
     topic: "durum",
-    prompt: "Aşağıdaki kod için hangisi doğrudur?",
-    code: `bool hepsiFarkli(int A[], int n)
-    for (i = 0; i < n; i++)
-        for (j = i + 1; j < n; j++)
-            if (A[i] == A[j]) return false
-    return true`,
+    prompt: "Yukarıdaki metot için hangisi doğrudur?",
+    code: `static boolean hepsiFarkli(int[] A, int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (A[i] == A[j]) {
+                return false;
+            }
+        }
+    }
+    return true;
+}`,
     options: [
       "En iyi: ilk iki eleman eşitse Θ(1). En kötü: bütün elemanlar farklıysa Θ(n²).",
       "En iyi ve en kötü Θ(n²).",
@@ -831,10 +859,11 @@ for (i = 0; i < n; i++)
     id: "alg-721",
     groupId: "alg-g15",
     topic: "dongu",
-    prompt: "Aşağıdaki kod n = 64 için çalışınca döngü gövdesi kaç kez çalışır? Bu sayıya t de.",
-    code: `i = 1
-while (i <= n)
-    i = i * 2`,
+    prompt: "Yukarıdaki kod n = 64 için çalışınca döngü gövdesi kaç kez çalışır? Bu sayıya t de.",
+    code: `int i = 1;
+while (i <= n) {
+    i = i * 2;
+}`,
     options: ["6", "8", "32", "7", "64"],
     answer: "D",
     explanation: "i = 1, 2, 4, 8, 16, 32, 64 için gövde çalışır → 7 kez.",

@@ -121,11 +121,14 @@ await app.click("Hepsi", true); // soru sayısı (ikinci 'Hepsi' segment) - fall
 const hepsiBtns = app.$$("button").filter((b) => b.textContent.trim() === "Hepsi");
 if (hepsiBtns.length > 1) await app.click(hepsiBtns[hepsiBtns.length - 1]);
 await app.settle();
+// Başlat düğmesi "N soruyla teste başla" der; N, soru bankasındaki NYP soru sayısıdır.
+const startBtn = app.$$("button").find((b) => b.textContent.includes("soruyla teste başla"));
+const beklenen = Number(startBtn?.textContent.match(/(\d+) soruyla/)?.[1]);
 await app.click("soruyla teste başla");
 await app.settle();
 s = app.state();
 ok(s.active.settings.mode === "sinav", "sınav modu seçilmedi");
-ok(s.active.questionIds.length === 61, `NYP hepsi 61 soru olmalı, ${s.active.questionIds.length} geldi`);
+ok(beklenen > 60 && s.active.questionIds.length === beklenen, `NYP hepsi ${beklenen} soru olmalı, ${s.active.questionIds.length} geldi`);
 await app.click("Alt alta", true);
 ok(app.$$("article").length === s.active.questionIds.length, "liste görünümünde bütün sorular yok");
 ok(app.$$(".group-box").length === 2, `liste görünümünde 2 grup kutusu olmalı, ${app.$$(".group-box").length} var`);

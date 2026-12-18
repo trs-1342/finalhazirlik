@@ -125,6 +125,7 @@ export function PaperEditor() {
                   <div key={id}>
                     <div className="preview">
                       {block.length > 1 && <b>{starts[i] + k}. </b>}
+                      {codeHint(q.code) && <code>{codeHint(q.code)}</code>}
                       {q.prompt}
                     </div>
                     <div className="small muted">{topicLabel(q.topic)}</div>
@@ -277,7 +278,10 @@ function AddModal({ open, onClose, paper, onAdd }: { open: boolean; onClose: () 
                 </button>
               </div>
               {g && <b className="small">{g.title}</b>}
-              <div className="preview">{q.prompt}</div>
+              <div className="preview">
+                {codeHint(q.code) && <code>{codeHint(q.code)}</code>}
+                {q.prompt}
+              </div>
             </div>
           );
         })}
@@ -285,4 +289,11 @@ function AddModal({ open, onClose, paper, onAdd }: { open: boolean; onClose: () 
       </div>
     </Modal>
   );
+}
+
+/** Önizlemede kodlu sorunun ilk anlamlı kod satırı (soru metni "Yukarıdaki kod…" diye başladığı için). */
+function codeHint(code?: string): string {
+  if (!code) return "";
+  const line = code.split("\n").map((l) => l.trim()).find((l) => l && !l.startsWith("//")) ?? "";
+  return line.length > 48 ? line.slice(0, 47) + "…" : line;
 }

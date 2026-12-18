@@ -2,25 +2,33 @@ import type { Question, QuestionGroup } from "../lib/types";
 import { mcq as makeMcq, open as makeOpen } from "./helpers.ts";
 
 // NYP (Java) soru bankası.
-// Final klasik olduğu için açık uçlu sorular ağırlıkta; çoktan seçmeli
-// sorular "çıktı nedir / hata nerede" pratiği için. Bütün çıktılar Java 21 ile
-// derlenip çalıştırılarak kontrol edildi.
+// Konular hocanın NYP slaytlarındaki sırayı izler. Final klasik olduğu için
+// açık uçlu sorular ağırlıkta; çoktan seçmeli sorular "çıktı nedir / hata
+// nerede" pratiği için. Bütün çıktılar Java ile derlenip çalıştırılarak
+// kontrol edildi. Kodlar sorunun üstünde, her komut kendi satırında yazılır.
 
 const mcq = (q: Parameters<typeof makeMcq>[1]) => makeMcq("nyp", q);
 const open = (q: Parameters<typeof makeOpen>[1]) => makeOpen("nyp", q);
 
-const OGRENCI_SPEC = `Ogrenci sınıfı:
-- private alanlar: ad (String), not (int), değiştirilemeyen no (int)
-- oluşturulan nesne sayısını tutan private static int sayac
-- ad ve not alan, this kullanan bir constructor; her yeni nesnede sayac artar ve no bu değeri alır
-- getNot() ve yalnızca 0–100 arasını kabul eden setNot(int)
-- static int getSayac() ve toString() (çıktı: no ad not)`;
+const OGRENCI_SPEC = `// Ogrenci sınıfında olması gerekenler:
+// - private alanlar: ad (String), not (int), değiştirilemeyen no (int)
+// - oluşturulan nesne sayısını tutan private static int sayac
+// - ad ve not alan, this kullanan bir constructor
+//   (her yeni nesnede sayac artar ve no bu değeri alır)
+// - getNot() ve yalnızca 0–100 arasını kabul eden setNot(int)
+// - static int getSayac() ve toString() (çıktı: no ad not)`;
 
 const SEKIL_CODE = `class Sekil {
     protected String ad;
-    public Sekil(String ad) { this.ad = ad; }
-    public double alan() { return 0; }
-    public String bilgi() { return ad + ": " + alan(); }
+    public Sekil(String ad) {
+        this.ad = ad;
+    }
+    public double alan() {
+        return 0;
+    }
+    public String bilgi() {
+        return ad + ": " + alan();
+    }
 }
 class Dikdortgen extends Sekil {
     protected double en, boy;
@@ -30,14 +38,18 @@ class Dikdortgen extends Sekil {
         this.boy = boy;
     }
     @Override
-    public double alan() { return en * boy; }
+    public double alan() {
+        return en * boy;
+    }
 }
 class Kare extends Dikdortgen {
     public Kare(double kenar) {
         super(kenar, kenar);
         ad = "Kare";
     }
-    public double alan(int kat) { return alan() * kat; }
+    public double alan(int kat) {
+        return alan() * kat;
+    }
 }
 
 Sekil s1 = new Sekil("Şekil");
@@ -76,7 +88,7 @@ export const nypQuestions: Question[] = [
     topic: "string",
     points: 8,
     lines: 10,
-    prompt: "Aşağıdaki kodun çıktısını satır satır yaz.",
+    prompt: "Yukarıdaki kodun çıktısını satır satır yaz.",
     code: `String s = "Java Programlama";
 System.out.println(s.length());
 System.out.println(s.charAt(5));
@@ -156,8 +168,12 @@ public class Isimler {
         int sayac = 0;
         String enUzun = isimler[0];
         for (int i = 0; i < n; i++) {
-            if (isimler[i].equals("Ahmet")) sayac++;
-            if (isimler[i].length() > enUzun.length()) enUzun = isimler[i];
+            if (isimler[i].equals("Ahmet")) {
+                sayac++;
+            }
+            if (isimler[i].length() > enUzun.length()) {
+                enUzun = isimler[i];
+            }
         }
         System.out.println("Ahmet " + sayac + " kez girildi");
         System.out.println("En uzun isim: " + enUzun);
@@ -171,15 +187,18 @@ public class Isimler {
     topic: "metot",
     points: 8,
     lines: 8,
-    prompt: "Aşağıdaki kodda derleme hatası veren satırları bul ve her birinin nedenini yaz. Hatasız olan işaretli satır varsa onu da belirt.",
+    prompt: "Yukarıdaki kodda derleme hatası veren satırları bul ve her birinin nedenini yaz. Hatasız olan işaretli satır varsa onu da belirt.",
     code: `public class Hesap {
     static int ortalama(int a, int b) {
         return (a + b) / 2.0;            // (1)
     }
     static int isaret(int x) {
-        if (x > 0) return 1;
-        else if (x < 0) return -1;       // (2)
-    }
+        if (x > 0) {
+            return 1;
+        } else if (x < 0) {
+            return -1;
+        }
+    }                                    // (2)
     static void selamla() {
         System.out.println("Merhaba");
     }
@@ -197,10 +216,16 @@ public class Isimler {
     points: 7,
     lines: 6,
     prompt:
-      "Aşağıdaki metotlar aynı sınıfta tanımlı. Her çağrının çıktısını yaz. Ardından sınıfa static double carp(int a, int b) eklenebilir mi, neden?",
-    code: `static int carp(int a, int b) { return a * b; }
-static double carp(double a, double b) { return a * b; }
-static int carp(int a, int b, int c) { return a * b * c; }
+      "Yukarıdaki metotlar aynı sınıfta tanımlı. Her çağrının çıktısını yaz. Ardından sınıfa static double carp(int a, int b) eklenebilir mi, neden?",
+    code: `static int carp(int a, int b) {
+    return a * b;
+}
+static double carp(double a, double b) {
+    return a * b;
+}
+static int carp(int a, int b, int c) {
+    return a * b * c;
+}
 
 System.out.println(carp(2, 3));
 System.out.println(carp(2.0, 3));
@@ -220,7 +245,9 @@ System.out.println(carp(1.5, 2.0));`,
     lines: 5,
     prompt: "faktoriyel(5) çağrısının adımlarını (bekleyen çarpmaları) yaz ve sonucu bul.",
     code: `static int faktoriyel(int n) {
-    if (n <= 1) return 1;
+    if (n <= 1) {
+        return 1;
+    }
     return n * faktoriyel(n - 1);
 }`,
     modelAnswer:
@@ -233,7 +260,9 @@ System.out.println(carp(1.5, 2.0));`,
     lines: 6,
     prompt: "aⁿ değerini döngü kullanmadan, özyinelemeyle hesaplayan static int us(int a, int n) metodunu yaz. us(3, 4) kaç döner?",
     modelCode: `static int us(int a, int n) {
-    if (n == 0) return 1; // taban durum
+    if (n == 0) {
+        return 1; // taban durum
+    }
     return a * us(a, n - 1);
 }`,
     modelAnswer: "us(3, 4) = 81.",
@@ -245,7 +274,9 @@ System.out.println(carp(1.5, 2.0));`,
     lines: 6,
     prompt: "Fibonacci sayılarını özyinelemeyle hesaplayan static int fib(int n) metodunu yaz (fib(0) = 0, fib(1) = 1). fib(0)'dan fib(7)'ye kadar değerleri yaz.",
     modelCode: `static int fib(int n) {
-    if (n <= 1) return n; // fib(0) = 0, fib(1) = 1
+    if (n <= 1) {
+        return n; // fib(0) = 0, fib(1) = 1
+    }
     return fib(n - 1) + fib(n - 2);
 }`,
     modelAnswer: "fib(0..7): 0 1 1 2 3 5 8 13.",
@@ -255,14 +286,18 @@ System.out.println(carp(1.5, 2.0));`,
     topic: "ozyineleme",
     points: 5,
     lines: 5,
-    prompt: "yaz(4) ve yaz2(4) çağrılarının çıktısını yaz. if (n == 0) return; satırı silinirse ne olur?",
+    prompt: "yaz(4) ve yaz2(4) çağrılarının çıktısını yaz. İki metottaki taban durum (n == 0 iken return) silinirse ne olur?",
     code: `static void yaz(int n) {
-    if (n == 0) return;
+    if (n == 0) {
+        return;
+    }
     yaz(n - 1);
     System.out.print(n + " ");
 }
 static void yaz2(int n) {
-    if (n == 0) return;
+    if (n == 0) {
+        return;
+    }
     System.out.print(n + " ");
     yaz2(n - 1);
 }`,
@@ -290,15 +325,21 @@ static void yaz2(int n) {
         sayac++;
         no = sayac;
     }
-    public int getNot() { return not; }
+    public int getNot() {
+        return not;
+    }
     public void setNot(int not) {
         if (not >= 0 && not <= 100) {
             this.not = not;
         }
     }
-    public static int getSayac() { return sayac; }
+    public static int getSayac() {
+        return sayac;
+    }
     @Override
-    public String toString() { return no + " " + ad + " " + not; }
+    public String toString() {
+        return no + " " + ad + " " + not;
+    }
 }`,
     modelAnswer: "final alan constructor'da bir kez atanır, setter'ı olmaz. Constructor setNot'u çağırırsa doğrulama tek yerde kalır.",
   }),
@@ -332,7 +373,14 @@ false
     points: 3,
     lines: 4,
     prompt:
-      "Constructor'da this.ad = ad; yerine ad = ad; yazılsaydı a.toString() ne yazardı? Sınıfa setNo(int no) { this.no = no; } eklenirse ne olur?",
+      "Ogrenci sınıfında iki değişiklik düşün. Constructor'da this.ad = ad yerine yukarıdaki ilk satır yazılsaydı a.toString() ne yazardı? Sınıfa yukarıdaki setNo metodu eklenirse ne olur?",
+    code: `// 1) constructor'da this.ad = ad yerine
+ad = ad;
+
+// 2) sınıfa eklenen metot
+public void setNo(int no) {
+    this.no = no;
+}`,
     modelAnswer:
       "ad = ad; parametreyi kendine atar, alan null kalır: 1 null 85. setNo eklenirse \"cannot assign a value to final variable no\" derleme hatası alınır.",
   }),
@@ -369,7 +417,7 @@ Kare: 25.0
     points: 4,
     lines: 4,
     prompt:
-      "Sekil sınıfında ad alanı protected yerine private olsaydı hangi satır hata verirdi? Dikdortgen constructor'ından super(\"Dikdörtgen\"); silinseydi ne olurdu?",
+      "Sekil sınıfında ad alanı protected yerine private olsaydı hangi satır hata verirdi? Dikdortgen constructor'ındaki super(\"Dikdörtgen\") satırı silinseydi ne olurdu?",
     modelAnswer:
       "private olsaydı Kare constructor'ındaki ad = \"Kare\"; satırı \"ad has private access in Sekil\" hatası verirdi. super(...) silinseydi derleyici gizlice super() çağırmaya çalışır; Sekil'de parametresiz constructor olmadığı için derleme hatası olur.",
   }),
@@ -395,7 +443,9 @@ Kare: 25.0
     modelCode: `static int boslukSay(String s) {
     int say = 0;
     for (int i = 0; i < s.length(); i++) {
-        if (s.charAt(i) == ' ') say++;
+        if (s.charAt(i) == ' ') {
+            say++;
+        }
     }
     return say;
 }`,
@@ -409,7 +459,9 @@ Kare: 25.0
     modelCode: `static int enBuyuk(int[] d) {
     int max = d[0];
     for (int i = 1; i < d.length; i++) {
-        if (d[i] > max) max = d[i];
+        if (d[i] > max) {
+            max = d[i];
+        }
     }
     return max;
 }`,
@@ -419,8 +471,10 @@ Kare: 25.0
     id: "nyp-o23",
     topic: "metot",
     lines: 3,
-    prompt: "Aşağıdaki metotta hata nerede, nasıl düzeltilir?",
-    code: `static int ortalama(int a, int b) { return (a + b) / 2.0; }`,
+    prompt: "Yukarıdaki metotta hata nerede, nasıl düzeltilir?",
+    code: `static int ortalama(int a, int b) {
+    return (a + b) / 2.0;
+}`,
     modelAnswer: "2.0 yüzünden sonuç double olur; dönüş tipi int olduğu için kayıplı dönüşüm derleme hatası verir. Dönüş tipini double yap.",
   }),
   open({
@@ -429,7 +483,9 @@ Kare: 25.0
     lines: 6,
     prompt: "1'den n'e kadar toplayan özyinelemeli static int topla(int n) metodunu yaz. topla(4) çağrısını adım adım izle.",
     modelCode: `static int topla(int n) {
-    if (n == 1) return 1;
+    if (n == 1) {
+        return 1;
+    }
     return n + topla(n - 1);
 }`,
     modelAnswer: "topla(4) = 4 + topla(3) = 4 + 3 + topla(2) = 4 + 3 + 2 + topla(1) = 10.",
@@ -439,7 +495,9 @@ Kare: 25.0
     topic: "ozyineleme",
     lines: 3,
     prompt: "Bu metot neden hata verir, nasıl düzeltilir?",
-    code: `static int f(int n) { return n * f(n - 1); }`,
+    code: `static int f(int n) {
+    return n * f(n - 1);
+}`,
     modelAnswer: "Taban durumu yok, çağrılar bitmez: StackOverflowError (çalışma zamanı). Başına if (n <= 1) return 1; ekle.",
   }),
   open({
@@ -456,10 +514,16 @@ Kare: 25.0
         this.ad = ad;
         this.bakiye = bakiye;
     }
-    public String getAd() { return ad; }
-    public double getBakiye() { return bakiye; }
+    public String getAd() {
+        return ad;
+    }
+    public double getBakiye() {
+        return bakiye;
+    }
     public void yatir(double tutar) {
-        if (tutar > 0) bakiye += tutar;
+        if (tutar > 0) {
+            bakiye += tutar;
+        }
     }
     public boolean cek(double tutar) {
         if (tutar > 0 && tutar <= bakiye) {
@@ -475,8 +539,16 @@ Kare: 25.0
     id: "nyp-o27",
     topic: "sinif",
     lines: 3,
-    prompt: "Aşağıdaki constructor'la new Kitap(\"Suç ve Ceza\").ad ne yazar? Neden?",
-    code: `public Kitap(String ad) { ad = ad; }`,
+    prompt: "Yukarıdaki kod ne yazar? Neden? Nasıl düzeltilir?",
+    code: `class Kitap {
+    String ad;
+    public Kitap(String ad) {
+        ad = ad;
+    }
+}
+
+Kitap k = new Kitap("Suç ve Ceza");
+System.out.println(k.ad);`,
     modelAnswer: "null. this olmadığı için parametre kendine atanıyor, alan boş kalıyor. Düzeltme: this.ad = ad;",
   }),
   open({
@@ -484,13 +556,19 @@ Kare: 25.0
     topic: "kalitim",
     lines: 10,
     prompt:
-      "Hayvan sınıfında sesCikar() \"...\" yazsın. Kedi extends Hayvan bu metodu \"Miyav\" yazacak şekilde ezsin. Hayvan h = new Kedi(); h.sesCikar(); ne yazar?",
+      "Hayvan sınıfında sesCikar() \"...\" yazsın. Kedi extends Hayvan bu metodu \"Miyav\" yazacak şekilde ezsin. İki sınıfı yaz. Yukarıdaki iki satır ne yazar?",
+    code: `Hayvan h = new Kedi();
+h.sesCikar();`,
     modelCode: `class Hayvan {
-    public void sesCikar() { System.out.println("..."); }
+    public void sesCikar() {
+        System.out.println("...");
+    }
 }
 class Kedi extends Hayvan {
     @Override
-    public void sesCikar() { System.out.println("Miyav"); }
+    public void sesCikar() {
+        System.out.println("Miyav");
+    }
 }`,
     modelAnswer: "\"Miyav\". Değişkenin tipi Hayvan olsa da nesne Kedi; ezilen metot çalışma anında nesnenin tipine göre seçilir.",
   }),
@@ -499,7 +577,15 @@ class Kedi extends Hayvan {
     topic: "sinif",
     lines: 4,
     prompt:
-      "static int sayac ile int no farkı nedir? Constructor'da sayac++; no = sayac; varken üç nesne oluşturulunca her birinin no değeri ve sayac ne olur?",
+      "Yukarıdaki sınıfta static int sayac ile int no farkı nedir? Üç nesne oluşturulunca her birinin no değeri ve sayac ne olur?",
+    code: `class Sayac {
+    static int sayac = 0;
+    int no;
+    Sayac() {
+        sayac++;
+        no = sayac;
+    }
+}`,
     modelAnswer: "sayac sınıfa ait tek kutudur, no her nesnede ayrıdır. no değerleri 1, 2, 3; sayac 3.",
   }),
 
@@ -509,7 +595,7 @@ class Kedi extends Hayvan {
   mcq({
     id: "nyp-m01",
     topic: "string",
-    prompt: "Aşağıdaki kodun çıktısı nedir?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
     code: `String s = "Merhaba";
 System.out.println(s.length() + s.charAt(0));`,
     options: ["7M", "84", "M7", "8", "Derleme hatası"],
@@ -520,7 +606,8 @@ System.out.println(s.length() + s.charAt(0));`,
   mcq({
     id: "nyp-m02",
     topic: "temel",
-    prompt: "System.out.println(\"Sonuç: \" + 2 + 3); satırının çıktısı nedir?",
+    prompt: "Yukarıdaki satırın çıktısı nedir?",
+    code: `System.out.println("Sonuç: " + 2 + 3);`,
     options: ["Sonuç: 5", "Sonuç: 23", "Sonuç: 2 3", "5", "Derleme hatası"],
     answer: "B",
     explanation: "+ soldan sağa işlenir. Önce String geldiği için 2 ve 3 metne eklenir: Sonuç: 23.",
@@ -528,7 +615,8 @@ System.out.println(s.length() + s.charAt(0));`,
   mcq({
     id: "nyp-m03",
     topic: "temel",
-    prompt: "System.out.println(2 + 3 + \" sonuç\"); satırının çıktısı nedir?",
+    prompt: "Yukarıdaki satırın çıktısı nedir?",
+    code: `System.out.println(2 + 3 + " sonuç");`,
     options: ["23 sonuç", "5 sonuç", "2 3 sonuç", "sonuç 5", "Derleme hatası"],
     answer: "B",
     explanation: "Soldan sağa: önce 2 + 3 = 5 (sayı toplama), sonra metin eklenir.",
@@ -536,7 +624,9 @@ System.out.println(s.length() + s.charAt(0));`,
   mcq({
     id: "nyp-m04",
     topic: "temel",
-    prompt: "double d = 7 / 2; System.out.println(d); çıktısı nedir?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
+    code: `double d = 7 / 2;
+System.out.println(d);`,
     options: ["3.5", "3", "3.0", "4.0", "Derleme hatası"],
     answer: "C",
     explanation: "Önce tam sayı bölmesi yapılır (7 / 2 = 3), sonra double'a genişler: 3.0. Doğrusu 7 / 2.0.",
@@ -544,7 +634,7 @@ System.out.println(s.length() + s.charAt(0));`,
   mcq({
     id: "nyp-m05",
     topic: "string",
-    prompt: "Aşağıdaki kodun çıktısı nedir?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
     code: `String a = "java";
 String b = "java";
 String c = new String("java");
@@ -556,7 +646,9 @@ System.out.println((a == b) + " " + (a == c) + " " + a.equals(c));`,
   mcq({
     id: "nyp-m06",
     topic: "string",
-    prompt: "\"Programlama\".substring(3, 7) ifadesinin değeri nedir?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
+    code: `String s = "Programlama";
+System.out.println(s.substring(3, 7));`,
     options: ["gram", "gramm", "ogra", "ramla", "gra"],
     answer: "A",
     explanation: "3. indeksten (g) başlar, 7. indeksi (l) almaz: g r a m.",
@@ -564,7 +656,9 @@ System.out.println((a == b) + " " + (a == c) + " " + a.equals(c));`,
   mcq({
     id: "nyp-m07",
     topic: "string",
-    prompt: "String s = \"banana\"; için s.indexOf(\"an\") + \",\" + s.lastIndexOf(\"an\") ne yazar?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
+    code: `String s = "banana";
+System.out.println(s.indexOf("an") + "," + s.lastIndexOf("an"));`,
     options: ["1,3", "1,4", "2,4", "0,3", "1,1"],
     answer: "A",
     explanation: "b0 a1 n2 a3 n4 a5: \"an\" ilk olarak 1'de, son olarak 3'te başlar.",
@@ -572,7 +666,7 @@ System.out.println((a == b) + " " + (a == c) + " " + a.equals(c));`,
   mcq({
     id: "nyp-m08",
     topic: "dizi",
-    prompt: "Aşağıdaki kodun çıktısı nedir?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
     code: `int[] a = {1, 2, 3};
 int[] b = a;
 b[0] = 99;
@@ -584,7 +678,9 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m09",
     topic: "dizi",
-    prompt: "int[] a = {4, 8, 15}; String s = \"abc\"; için hangisi derleme hatası verir?",
+    prompt: "Yukarıdaki tanımlara göre hangi ifade derleme hatası verir?",
+    code: `int[] a = {4, 8, 15};
+String s = "abc";`,
     options: ["a.length", "a.length()", "s.length()", "a[a.length - 1]", "Arrays.toString(a)"],
     answer: "B",
     explanation: "Dizide length bir alandır, parantez almaz. String'de length() metottur.",
@@ -592,9 +688,11 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m10",
     topic: "dizi",
-    prompt: "Aşağıdaki kodun çıktısı nedir?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
     code: `int[] a = {1, 2, 3};
-for (int x : a) x = x * 10;
+for (int x : a) {
+    x = x * 10;
+}
 System.out.println(Arrays.toString(a));`,
     options: ["[10, 20, 30]", "[1, 2, 3]", "[1, 20, 30]", "[0, 0, 0]", "Derleme hatası"],
     answer: "B",
@@ -603,7 +701,9 @@ System.out.println(Arrays.toString(a));`,
   mcq({
     id: "nyp-m11",
     topic: "dizi",
-    prompt: "int[] a = new int[3]; System.out.println(a[3]); ne olur?",
+    prompt: "Yukarıdaki kod çalıştırılınca ne olur?",
+    code: `int[] a = new int[3];
+System.out.println(a[3]);`,
     options: ["0 yazar", "null yazar", "Derleme hatası", "ArrayIndexOutOfBoundsException (çalışma zamanı)", "3 yazar"],
     answer: "D",
     explanation: "Geçerli indeksler 0, 1, 2. Kod derlenir ama çalışırken hata fırlatır.",
@@ -625,8 +725,10 @@ System.out.println(Arrays.toString(a));`,
   mcq({
     id: "nyp-m13",
     topic: "metot",
-    prompt: "Aşağıdaki kodun çıktısı nedir?",
-    code: `static void artir(int x) { x++; }
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
+    code: `static void artir(int x) {
+    x++;
+}
 
 int x = 5;
 artir(x);
@@ -638,8 +740,10 @@ System.out.println(x);`,
   mcq({
     id: "nyp-m14",
     topic: "metot",
-    prompt: "Aşağıdaki kodun çıktısı nedir?",
-    code: `static void degistir(int[] d) { d[0] = 0; }
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
+    code: `static void degistir(int[] d) {
+    d[0] = 0;
+}
 
 int[] a = {7, 8};
 degistir(a);
@@ -651,7 +755,15 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m15",
     topic: "metot",
-    prompt: "topla(int, int) ve topla(double, double) metotları varken topla(2, 3.5) ne döner?",
+    prompt: "Yukarıdaki iki metot aynı sınıfta tanımlı. Son satır ne yazar?",
+    code: `static int topla(int a, int b) {
+    return a + b;
+}
+static double topla(double a, double b) {
+    return a + b;
+}
+
+System.out.println(topla(2, 3.5));`,
     options: ["5", "5.5", "6", "Derleme hatası", "5.0"],
     answer: "B",
     explanation: "Uygun (int, double) sürümü yok; 2 double'a genişletilir ve (double, double) seçilir: 5.5.",
@@ -659,7 +771,13 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m16",
     topic: "metot",
-    prompt: "Aynı sınıfta static int f(int a) ve static double f(int a) yazılırsa ne olur?",
+    prompt: "Yukarıdaki iki metot aynı sınıfa yazılırsa ne olur?",
+    code: `static int f(int a) {
+    return a;
+}
+static double f(int a) {
+    return a * 2.0;
+}`,
     options: [
       "Overload olur, çağrıya göre seçilir.",
       "Derleme hatası: method f(int) is already defined.",
@@ -675,7 +793,9 @@ System.out.println(a[0]);`,
     topic: "ozyineleme",
     prompt: "f(7) kaç döner?",
     code: `static int f(int n) {
-    if (n <= 0) return 0;
+    if (n <= 0) {
+        return 0;
+    }
     return n + f(n - 2);
 }`,
     options: ["28", "16", "12", "15", "7"],
@@ -687,7 +807,9 @@ System.out.println(a[0]);`,
     topic: "ozyineleme",
     prompt: "yaz(3) çağrısının çıktısı nedir?",
     code: `static void yaz(int n) {
-    if (n == 0) return;
+    if (n == 0) {
+        return;
+    }
     yaz(n - 1);
     System.out.print(n + " ");
 }`,
@@ -720,11 +842,16 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m21",
     topic: "sinif",
-    prompt: "new Kitap(\"Suç ve Ceza\").ad ne yazar?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
     code: `class Kitap {
     String ad;
-    Kitap(String ad) { ad = ad; }
-}`,
+    Kitap(String ad) {
+        ad = ad;
+    }
+}
+
+Kitap k = new Kitap("Suç ve Ceza");
+System.out.println(k.ad);`,
     options: ["Suç ve Ceza", "null", "Derleme hatası", "\"\" (boş metin)", "ad"],
     answer: "B",
     explanation: "this yok: parametre kendine atanır, alan varsayılan değeri null'da kalır.",
@@ -732,20 +859,42 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m22",
     topic: "sinif",
-    prompt: "Constructor'ında sayac++; no = sayac; olan sınıftan üç nesne oluşturuldu. Sayac.sayac ve ikinci nesnenin no değeri nedir?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
     code: `class Sayac {
     static int sayac = 0;
     int no;
-    Sayac() { sayac++; no = sayac; }
-}`,
-    options: ["3 ve 2", "1 ve 1", "3 ve 3", "2 ve 2", "0 ve 2"],
+    Sayac() {
+        sayac++;
+        no = sayac;
+    }
+}
+
+Sayac s1 = new Sayac();
+Sayac s2 = new Sayac();
+Sayac s3 = new Sayac();
+System.out.println(Sayac.sayac + " " + s2.no);`,
+    options: ["3 2", "1 1", "3 3", "2 2", "0 2"],
     answer: "A",
     explanation: "static alan sınıfa ait tek kutudur: 3. no her nesnede ayrı: 1, 2, 3.",
   }),
   mcq({
     id: "nyp-m23",
     topic: "kalitim",
-    prompt: "Hayvan h = new Kedi(); h.sesCikar(); (Kedi, sesCikar()'ı \"Miyav\" döndürecek şekilde ezmiş) ne yazar?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
+    code: `class Hayvan {
+    public void sesCikar() {
+        System.out.println("...");
+    }
+}
+class Kedi extends Hayvan {
+    @Override
+    public void sesCikar() {
+        System.out.println("Miyav");
+    }
+}
+
+Hayvan h = new Kedi();
+h.sesCikar();`,
     options: ["...", "Miyav", "Derleme hatası", "Hayvan", "İkisi de"],
     answer: "B",
     explanation: "Derlemede değişken tipine (Hayvan) bakılır; çalışmada gerçek nesnenin (Kedi) sürümü çalışır.",
@@ -753,7 +902,24 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m24",
     topic: "kalitim",
-    prompt: "Her constructor kendi harfini yazıyor. C extends B, B extends A iken new C(); ne yazar?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
+    code: `class A {
+    A() {
+        System.out.print("A ");
+    }
+}
+class B extends A {
+    B() {
+        System.out.print("B ");
+    }
+}
+class C extends B {
+    C() {
+        System.out.print("C ");
+    }
+}
+
+new C();`,
     options: ["C B A", "A B C", "C", "A C", "B C"],
     answer: "B",
     explanation: "Her constructor önce (gizli) super() çağırır; constructor'lar en üstten aşağı çalışır.",
@@ -761,7 +927,17 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m25",
     topic: "kalitim",
-    prompt: "Üst sınıfın yalnızca P(String s) constructor'ı var. Alt sınıfın constructor'ında super(...) yazılmazsa ne olur?",
+    prompt: "Yukarıdaki kod derlenince ne olur?",
+    code: `class P {
+    P(String s) {
+        System.out.println(s);
+    }
+}
+class Q extends P {
+    Q() {
+        System.out.println("Q");
+    }
+}`,
     options: [
       "Sorun olmaz, Java boş String gönderir.",
       "Derleme hatası: derleyici super() çağırmaya çalışır, parametresiz constructor yok.",
@@ -775,7 +951,17 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m26",
     topic: "kalitim",
-    prompt: "Üst sınıfta final olarak tanımlanan bir metodu alt sınıfta aynı imzayla yeniden yazarsak ne olur?",
+    prompt: "Yukarıdaki kod derlenince ne olur?",
+    code: `class Ust {
+    public final void yaz() {
+        System.out.println("Ust");
+    }
+}
+class Alt extends Ust {
+    public void yaz() {
+        System.out.println("Alt");
+    }
+}`,
     options: ["Overload olur", "Derleme hatası: final metot ezilemez", "Üst sınıf sürümü gizlenir", "Çalışma zamanı hatası", "Sorun olmaz"],
     answer: "B",
     explanation: "final metot ezilemez (cannot override … overridden method is final). final sınıftan ise hiç türetilemez.",
@@ -783,7 +969,15 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m27",
     topic: "kalitim",
-    prompt: "Üst sınıftaki private String ad alanına alt sınıftan ad = \"x\"; ile erişilirse ne olur?",
+    prompt: "Yukarıdaki kod derlenince ne olur?",
+    code: `class Ust {
+    private String ad;
+}
+class Alt extends Ust {
+    void degistir() {
+        ad = "x";
+    }
+}`,
     options: [
       "Çalışır, alt sınıf miras alır.",
       "Derleme hatası: ad has private access",
@@ -797,7 +991,28 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m28",
     topic: "kalitim",
-    prompt: "Ust ve Alt'ta aynı imzalı static bilgi() ile static olmayan ornek() var (Alt extends Ust). Ust u = new Alt(); için u.bilgi() ve u.ornek() hangi sürümü çalıştırır?",
+    prompt: "Yukarıdaki kodda u.bilgi() ve u.ornek() hangi sınıfın sürümünü çalıştırır?",
+    code: `class Ust {
+    static void bilgi() {
+        System.out.println("Ust static");
+    }
+    void ornek() {
+        System.out.println("Ust ornek");
+    }
+}
+class Alt extends Ust {
+    static void bilgi() {
+        System.out.println("Alt static");
+    }
+    @Override
+    void ornek() {
+        System.out.println("Alt ornek");
+    }
+}
+
+Ust u = new Alt();
+u.bilgi();
+u.ornek();`,
     options: ["Alt, Alt", "Ust, Alt", "Alt, Ust", "Ust, Ust", "Derleme hatası"],
     answer: "B",
     explanation: "static metot ezilmez, gizlenir: değişken tipine (Ust) göre seçilir. Örnek metot gerçek nesneye (Alt) göre seçilir.",
@@ -805,7 +1020,7 @@ System.out.println(a[0]);`,
   mcq({
     id: "nyp-m29",
     topic: "temel",
-    prompt: "Aşağıdaki kodun çıktısı nedir?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
     code: `int x = 10;
 int y = x++ + ++x;
 System.out.println(x + " " + y);`,
@@ -824,13 +1039,18 @@ System.out.println(x + " " + y);`,
   mcq({
     id: "nyp-m31",
     topic: "temel",
-    prompt: "Aşağıdaki kodun çıktısı nedir?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
     code: `int g = 2;
 switch (g) {
-    case 1: System.out.print("A");
-    case 2: System.out.print("B");
-    case 3: System.out.print("C"); break;
-    default: System.out.print("D");
+    case 1:
+        System.out.print("A");
+    case 2:
+        System.out.print("B");
+    case 3:
+        System.out.print("C");
+        break;
+    default:
+        System.out.print("D");
 }`,
     options: ["B", "BC", "BCD", "ABC", "D"],
     answer: "B",
@@ -839,7 +1059,8 @@ switch (g) {
   mcq({
     id: "nyp-m32",
     topic: "temel",
-    prompt: "System.out.println(10 + 4 * 3 - 6 / 2); çıktısı nedir?",
+    prompt: "Yukarıdaki satırın çıktısı nedir?",
+    code: `System.out.println(10 + 4 * 3 - 6 / 2);`,
     options: ["39", "19", "18", "21", "16"],
     answer: "B",
     explanation: "Önce çarpma ve bölme: 10 + 12 − 3 = 19.",
@@ -849,7 +1070,9 @@ switch (g) {
     topic: "ozyineleme",
     prompt: "ters(\"Java\") ne döner?",
     code: `static String ters(String s) {
-    if (s.length() <= 1) return s;
+    if (s.length() <= 1) {
+        return s;
+    }
     return ters(s.substring(1)) + s.charAt(0);
 }`,
     options: ["Java", "avaJ", "aavJ", "J", "Derleme hatası"],
@@ -859,7 +1082,8 @@ switch (g) {
   mcq({
     id: "nyp-m34",
     topic: "dizi",
-    prompt: "int[][] m = {{1, 2, 3}, {4, 5, 6}}; için m[1][2], m.length ve m[0].length sırasıyla nedir?",
+    prompt: "Yukarıdaki dizi için m[1][2], m.length ve m[0].length sırasıyla nedir?",
+    code: `int[][] m = {{1, 2, 3}, {4, 5, 6}};`,
     options: ["6, 2, 3", "5, 3, 2", "6, 3, 2", "2, 2, 3", "3, 2, 3"],
     answer: "A",
     explanation: "m[1] ikinci satır (4 5 6), [2] üçüncü sütun: 6. m.length satır sayısı (2), m[0].length sütun sayısı (3).",
@@ -867,7 +1091,10 @@ switch (g) {
   mcq({
     id: "nyp-m35",
     topic: "dizi",
-    prompt: "Arrays.toString(Arrays.copyOf(new int[]{1, 2, 3}, 5)) ne yazar?",
+    prompt: "Yukarıdaki kodun çıktısı nedir?",
+    code: `int[] a = {1, 2, 3};
+int[] b = Arrays.copyOf(a, 5);
+System.out.println(Arrays.toString(b));`,
     options: ["[1, 2, 3]", "[1, 2, 3, 0, 0]", "[1, 2, 3, null, null]", "Hata", "[0, 0, 1, 2, 3]"],
     answer: "B",
     explanation: "copyOf büyütürse yeni yerleri varsayılan değerle (int için 0) doldurur.",
@@ -875,7 +1102,13 @@ switch (g) {
   mcq({
     id: "nyp-m36",
     topic: "sinif",
-    prompt: "static bir metot içinde static olmayan bir alana (örnek alanına) erişilirse ne olur?",
+    prompt: "Yukarıdaki kod derlenince ne olur?",
+    code: `class Ornek {
+    int x = 5;
+    static void yaz() {
+        System.out.println(x);
+    }
+}`,
     options: [
       "Çalışır.",
       "Derleme hatası: non-static variable cannot be referenced from a static context",

@@ -59,8 +59,9 @@ export function QuestionView({ q, number, answer, optionOrder, mode, review, gro
         </div>
       )}
 
-      <p className="q-prompt">{q.prompt}</p>
+      {/* Kod önce, soru altında: kâğıttaki gibi. */}
       <CodeBlock code={q.code} />
+      <p className="q-prompt">{q.prompt}</p>
 
       {q.kind === "mcq" ? (
         <McqBody q={q} answer={answer} order={optionOrder} mode={mode} review={review} onAnswer={onAnswer} />

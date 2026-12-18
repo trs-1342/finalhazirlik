@@ -298,6 +298,10 @@ pre.code {
 .paper .p-q { margin: 0 0 10px; break-inside: avoid; page-break-inside: avoid; }
 .paper .p-q .p-qtext { margin: 0 0 4px; white-space: pre-wrap; }
 .paper .p-q .p-qnum { font-weight: 700; }
+.paper .p-q .p-qcode { display: flex; gap: 6px; align-items: flex-start; }
+.paper .p-q .p-qcode pre { flex: 1; min-width: 0; margin-top: 0; }
+.paper .p-q .p-qcode + .p-qtext { padding-left: 1.4em; }
+.block-card .preview code { font-size: 0.8rem; background: var(--code-bg, rgba(127,127,127,.12)); padding: 1px 4px; border-radius: 4px; margin-right: 4px; }
 .paper pre { font-family: "Courier New", monospace; font-size: 9pt; border: 1px solid #999; padding: 6px 8px; margin: 4px 0 6px; white-space: pre-wrap; background: #fff; }
 .paper .p-opts { display: grid; grid-template-columns: 1fr; gap: 1px 12px; padding-left: 14px; }
 .paper .p-opts.short { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }

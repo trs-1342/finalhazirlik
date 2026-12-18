@@ -21,7 +21,13 @@ export function Setup() {
   const { state, dispatch } = useStore();
   const course = state.setupCourse as CourseId;
   const topics = topicsOf(course);
-  const s: TestSettings = state.lastSettings[course] ?? defaultSettings(course, topics.map((t) => t.id));
+  const saved: TestSettings = state.lastSettings[course] ?? defaultSettings(course, topics.map((t) => t.id));
+  // Ekranda seçili görünen sayı ile başlatılan sayı hep aynı olsun:
+  // listede olmayan bir sayı (eski kayıttan) en yakın seçeneğe yuvarlanır.
+  const s: TestSettings =
+    saved.count === 999 || COUNT_OPTIONS.includes(saved.count)
+      ? saved
+      : { ...saved, count: COUNT_OPTIONS.reduce((a, b) => (Math.abs(b - saved.count) < Math.abs(a - saved.count) ? b : a)) };
   const [pending, setPending] = useState<null | "test" | "paper">(null);
 
   // Her değişiklik anında kaydedilir; sayfa yenilense de ayarlar kalır.
@@ -122,7 +128,7 @@ export function Setup() {
           </div>
           <Segmented
             label="Soru sayısı"
-            value={COUNT_OPTIONS.includes(s.count) ? s.count : 999}
+            value={s.count}
             onChange={(v) => update({ count: v })}
             options={[...COUNT_OPTIONS.map((n) => ({ value: n, label: String(n) })), { value: 999, label: "Hepsi" }]}
           />

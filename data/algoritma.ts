@@ -2,9 +2,11 @@ import type { McqQuestion, QuestionGroup } from "../lib/types";
 import { mcq as make } from "./helpers.ts";
 
 // Algoritma Analizi soru bankası.
-// Kaynak: final özeti ve dört deneme sınavı (kendi yazdığımız sorular).
-// Kural: dizi indeksleri aksi yazılmadıkça 0'dan başlar, heap ve Lomuto
-// soruları 1 tabanlıdır, lg 2 tabanında logaritmadır.
+// Kaynak: hocanın Algoritma Analizi slaytları (2, 3, 5, 6 ve 8. hafta),
+// sorular kendi cümlelerimizle yazıldı. Bütün kodlar Java'dır.
+// Kural: dizi indeksleri Java'daki gibi 0'dan başlar (heap: sol 2i + 1,
+// sağ 2i + 2, ebeveyn (i − 1) / 2). Quicksort slayttaki gibi Lomuto
+// bölümlemesi kullanır, pivot ilk elemandır. lg 2 tabanında logaritmadır.
 
 const mcq = (q: Parameters<typeof make>[1]) => make("algoritma", q);
 
@@ -27,15 +29,15 @@ export const algoritmaGroups: QuestionGroup[] = [
     id: "alg-g3",
     course: "algoritma",
     linked: true,
-    title: "Heap işlemleri (1 tabanlı)",
-    intro: "Her soru bir önceki sorudaki heap üzerinde çalışır.",
+    title: "Heap işlemleri",
+    intro: "Her soru bir önceki sorudaki heap üzerinde çalışır. İndeksler Java'daki gibi 0'dan başlar: sol çocuk 2i + 1, sağ çocuk 2i + 2, ebeveyn (i − 1) / 2.",
   },
   {
     id: "alg-g4",
     course: "algoritma",
     linked: true,
     title: "Quicksort ve counting sort",
-    intro: "Lomuto bölümlemesi, pivot son eleman, 1 tabanlı konum.",
+    intro: "Slayttaki Lomuto bölümlemesi: pivot ilk eleman A[p]. İndeksler 0'dan başlar.",
   },
   {
     id: "alg-g5",
@@ -63,13 +65,16 @@ export const algoritmaGroups: QuestionGroup[] = [
     course: "algoritma",
     linked: true,
     title: "Heap ve Lomuto bölümlemesi",
-    intro: "Her soru bir önceki sorunun sonucunu kullanır (1 tabanlı).",
+    intro: "Her soru bir önceki sorunun sonucunu kullanır. İndeksler 0'dan başlar; bölümleme slayttaki gibi ilk elemanı pivot alır.",
   },
 ];
 
-const LOOP_LOG = `for (i = 1; i <= n; i = i * 2)
-    for (j = 1; j <= n; j++)
-        x = x + 1`;
+const LOOP_LOG = `int x = 0;
+for (int i = 1; i <= n; i = i * 2) {
+    for (int j = 1; j <= n; j++) {
+        x = x + 1;
+    }
+}`;
 
 export const algoritmaQuestions: McqQuestion[] = [
   // -------------------------------------------------------------------------
@@ -95,7 +100,7 @@ export const algoritmaQuestions: McqQuestion[] = [
   mcq({
     id: "alg-003",
     topic: "dongu",
-    prompt: "Aşağıdaki kodun çalışma süresi nedir?",
+    prompt: "Yukarıdaki kodun çalışma süresi nedir?",
     code: LOOP_LOG,
     options: ["Θ(n)", "Θ(lg n)", "Θ(n lg n)", "Θ(n²)", "Θ(n² lg n)"],
     answer: "C",
@@ -104,10 +109,13 @@ export const algoritmaQuestions: McqQuestion[] = [
   mcq({
     id: "alg-004",
     topic: "dongu",
-    prompt: "x = 0 ile başlayan aşağıdaki kod n = 10 için çalışınca x kaç olur?",
-    code: `for i = 1 to n
-    for j = 1 to i
-        x = x + 1`,
+    prompt: "Yukarıdaki kod n = 10 için çalışınca x kaç olur?",
+    code: `int x = 0;
+for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= i; j++) {
+        x = x + 1;
+    }
+}`,
     options: ["45", "50", "100", "55", "110"],
     answer: "D",
     explanation: "x = 1 + 2 + … + 10 = 10 · 11 / 2 = 55.",
@@ -205,10 +213,13 @@ export const algoritmaQuestions: McqQuestion[] = [
   mcq({
     id: "alg-014",
     topic: "yineleme",
-    prompt: "Aşağıdaki fonksiyonun çalışma süresi nedir?",
-    code: `int f(int n)
-    if (n <= 1) return 1
-    return f(n / 2) + f(n / 2) + 1`,
+    prompt: "Yukarıdaki metodun çalışma süresi nedir?",
+    code: `static int f(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return f(n / 2) + f(n / 2) + 1;
+}`,
     options: ["Θ(lg n)", "Θ(n)", "Θ(n lg n)", "Θ(n²)", "Θ(2ⁿ)"],
     answer: "B",
     explanation: "T(n) = 2T(n/2) + c; p = 1, f(n) = c, n¹'den polinom kadar küçük → Durum 1 → Θ(n).",
@@ -216,7 +227,7 @@ export const algoritmaQuestions: McqQuestion[] = [
   mcq({
     id: "alg-015",
     topic: "heap",
-    prompt: "Aşağıdaki dizilerden hangisi bir max-heap'tir (1 tabanlı)?",
+    prompt: "Aşağıdaki dizilerden hangisi bir max-heap'tir?",
     options: ["9 8 7 10 2 1", "5 9 8 3 4", "9 7 8 3 5 6", "9 6 8 7 2", "1 2 3 4 5"],
     answer: "C",
     explanation:
@@ -225,10 +236,10 @@ export const algoritmaQuestions: McqQuestion[] = [
   mcq({
     id: "alg-016",
     topic: "heap",
-    prompt: "1 tabanlı A = 20 18 15 10 12 9 7 3 5 max-heap'inde A[4]'ün çocukları ve A[7]'nin ebeveyni hangileridir?",
+    prompt: "A = 20 18 15 10 12 9 7 3 5 max-heap'inde (Java dizisi, indeks 0'dan) A[3]'ün çocukları ve A[6]'nın ebeveyni hangileridir?",
     options: ["12, 9 ve 18", "3, 5 ve 18", "9, 7 ve 15", "3, 5 ve 15", "12, 9 ve 15"],
     answer: "D",
-    explanation: "A[4] = 10'un çocukları A[8] = 3 ve A[9] = 5. A[7]'nin ebeveyni A[⌊7/2⌋] = A[3] = 15.",
+    explanation: "A[3] = 10'un çocukları A[2·3 + 1] = A[7] = 3 ve A[2·3 + 2] = A[8] = 5. A[6]'nın ebeveyni A[(6 − 1) / 2] = A[2] = 15.",
   }),
   mcq({
     id: "alg-017",
@@ -237,7 +248,7 @@ export const algoritmaQuestions: McqQuestion[] = [
     options: ["9 8 5 3 2 1", "9 2 5 3 8 1", "9 8 5 2 3 1", "8 9 5 3 2 1", "9 5 8 3 2 1"],
     answer: "A",
     explanation:
-      "i = 3: 5 ile 1, değişmez. i = 2: 8 ile 9 yer değiştirir → 2 9 5 3 8 1. i = 1: 2 ile 9 yer değiştirir → 9 2 5 3 8 1, sonra 2 ile 8 → 9 8 5 3 2 1.",
+      "Java'da i = n/2 − 1'den 0'a iner. i = 2: 5 ile 1, değişmez. i = 1: 8 ile 9 yer değiştirir → 2 9 5 3 8 1. i = 0: 2 ile 9 yer değiştirir → 9 2 5 3 8 1, sonra 2 ile 8 → 9 8 5 3 2 1.",
   }),
   mcq({
     id: "alg-018",
@@ -256,18 +267,18 @@ export const algoritmaQuestions: McqQuestion[] = [
   mcq({
     id: "alg-019",
     topic: "quick",
-    prompt: "3 7 1 6 2 5 4 dizisine son elemanı pivot alan Lomuto bölümlemesi bir kez uygulanıyor. Bölümlemeden sonra dizi nedir?",
-    options: ["1 2 3 4 5 6 7", "3 1 2 4 7 5 6", "3 2 1 4 6 5 7", "1 3 2 4 7 5 6", "3 1 2 4 5 6 7"],
+    prompt: "3 7 1 6 2 5 4 dizisine slayttaki Lomuto bölümlemesi (pivot ilk eleman) bir kez uygulanıyor. Bölümlemeden sonra dizi nedir?",
+    options: ["1 2 3 4 5 6 7", "2 1 3 6 7 5 4", "3 1 2 4 7 5 6", "1 2 3 6 7 5 4", "2 1 3 4 5 6 7"],
     answer: "B",
     explanation:
-      "Pivot = 4. 3 yerinde kalır; önce 1 ile 7, sonra 2 ile 7 yer değiştirir → 3 1 2 6 7 5 4; sonunda pivot A[i+1] = 6 ile yer değiştirir → 3 1 2 4 7 5 6.",
+      "Pivot = 3, i = 0. 1 ≤ 3: i = 1, A[1] ile A[2] yer değiştirir → 3 1 7 6 2 5 4. 2 ≤ 3: i = 2, A[2] ile A[4] → 3 1 2 6 7 5 4. Sonunda pivot A[0] ile A[i] = A[2] yer değiştirir → 2 1 3 6 7 5 4.",
   }),
   mcq({
     id: "alg-020",
     topic: "karsilastirma",
     prompt: "Aşağıdakilerden hangisi doğrudur?",
     options: [
-      "Son elemanı pivot alan quicksort, sıralı bir dizide Θ(n lg n) sürer.",
+      "İlk elemanı pivot alan quicksort, sıralı bir dizide Θ(n lg n) sürer.",
       "Counting sort karşılaştırma yapmadan sıralar ve Θ(n + k) sürer.",
       "Heap sort kararlıdır.",
       "İkili arama sırasız dizide de doğru çalışır.",
@@ -349,7 +360,7 @@ export const algoritmaQuestions: McqQuestion[] = [
     id: "alg-107",
     groupId: "alg-g2",
     topic: "merge",
-    prompt: "c önceki sorunun cevabı olmak üzere, birleştirme sonundaki sıralı dizinin c. elemanı (1 tabanlı) nedir? Bu sayıya x de.",
+    prompt: "c önceki sorunun cevabı olmak üzere, birleştirme sonundaki sıralı dizide baştan c. sıradaki eleman nedir? Bu sayıya x de.",
     options: ["15", "18", "20", "12", "8"],
     answer: "B",
     explanation: "Sıralı dizi 2 5 6 8 12 15 18 20; 7. eleman 18.",
@@ -359,7 +370,7 @@ export const algoritmaQuestions: McqQuestion[] = [
     groupId: "alg-g2",
     topic: "arama",
     prompt:
-      "x önceki sorunun cevabı olmak üzere, x sıralı dizide ikili arama ile aranıyor (0 tabanlı, orta = sol + (sag − sol) / 2). A[orta] elemanına kaç kez bakılır?",
+      "x önceki sorunun cevabı olmak üzere, x sıralı dizide ikili arama ile aranıyor (indeks 0'dan, orta = sol + (sag − sol) / 2). A[orta] elemanına kaç kez bakılır?",
     options: ["1", "2", "4", "3", "8"],
     answer: "D",
     explanation: "orta = 3 → 8 < 18, sol = 4. orta = 5 → 15 < 18, sol = 6. orta = 6 → 18 bulundu. 3 kez.",
@@ -374,7 +385,7 @@ export const algoritmaQuestions: McqQuestion[] = [
     options: ["10 5 8 4 1 3", "10 8 5 4 1 3", "10 5 8 1 4 3", "10 4 8 5 1 3", "8 10 5 4 1 3"],
     answer: "A",
     explanation:
-      "i = 3: 3 ile 8 yer değiştirir → 4 10 8 5 1 3. i = 2: 10 en büyük, değişmez. i = 1: 4 ile 10, sonra 4 ile 5 yer değiştirir → 10 5 8 4 1 3.",
+      "i = 2: 3 ile 8 yer değiştirir → 4 10 8 5 1 3. i = 1: 10 en büyük, değişmez. i = 0: 4 ile 10, sonra 4 ile 5 yer değiştirir → 10 5 8 4 1 3.",
   }),
   mcq({
     id: "alg-110",
@@ -392,16 +403,16 @@ export const algoritmaQuestions: McqQuestion[] = [
     prompt: "Önceki sorudaki heap'e 12 ekleniyor (Insert). Heap'in yeni hâli nedir?",
     options: ["8 5 12 4 1 3", "12 8 5 4 1 3", "12 5 8 4 1 3", "12 5 3 4 1 8", "8 5 3 4 1 12"],
     answer: "C",
-    explanation: "12 sona eklenir (A[6]); ebeveyni A[3] = 3 ile, sonra A[1] = 8 ile yer değiştirir → 12 5 8 4 1 3.",
+    explanation: "12 sona, A[5]'e eklenir; ebeveyni A[(5 − 1) / 2] = A[2] = 3 ile, sonra A[0] = 8 ile yer değiştirir → 12 5 8 4 1 3.",
   }),
   mcq({
     id: "alg-112",
     groupId: "alg-g3",
     topic: "heap",
-    prompt: "Önceki sorudaki heap'te A[3]'ün sol çocuğu hangi değerdir?",
+    prompt: "Önceki sorudaki heap'te A[2]'nin sol çocuğu hangi değerdir?",
     options: ["1", "3", "4", "5", "Sol çocuğu yoktur"],
     answer: "B",
-    explanation: "A[3]'ün sol çocuğu A[6] = 3.",
+    explanation: "A[2] = 8'in sol çocuğu A[2·2 + 1] = A[5] = 3.",
   }),
   mcq({
     id: "alg-113",
@@ -419,37 +430,37 @@ export const algoritmaQuestions: McqQuestion[] = [
     groupId: "alg-g4",
     topic: "quick",
     prompt:
-      "5 2 9 1 7 3 6 dizisine son elemanı pivot alan Lomuto bölümlemesi bir kez uygulanıyor. Sonraki dizi ve pivotun yerleştiği konum (1 tabanlı) nedir? Bu konuma p de.",
+      "5 2 9 1 7 3 6 dizisine Lomuto bölümlemesi (pivot ilk eleman) bir kez uygulanıyor. Sonraki dizi ve pivotun yerleştiği indeks nedir? Bu indekse q de.",
     options: [
-      "5 2 1 3 6 9 7, p = 5",
-      "5 2 1 3 6 9 7, p = 4",
-      "1 2 3 5 6 7 9, p = 5",
-      "2 1 3 5 6 9 7, p = 5",
-      "5 2 3 1 6 7 9, p = 5",
+      "3 2 1 5 7 9 6, q = 3",
+      "3 2 1 5 7 9 6, q = 4",
+      "1 2 3 5 6 7 9, q = 3",
+      "2 1 3 5 7 9 6, q = 3",
+      "5 2 1 3 6 9 7, q = 4",
     ],
     answer: "A",
     explanation:
-      "Pivot 6. 5 ve 2 yerinde kalır; 1 ile 9, sonra 3 ile 9 yer değiştirir → 5 2 1 3 7 9 6; pivot A[5] = 7 ile yer değiştirir → 5 2 1 3 6 9 7, p = 5.",
+      "Pivot 5, i = 0. 2 ≤ 5: i = 1 (yerinde). 1 ≤ 5: i = 2, 9 ile 1 yer değiştirir → 5 2 1 9 7 3 6. 3 ≤ 5: i = 3, 9 ile 3 → 5 2 1 3 7 9 6. Sonunda pivot A[3] ile yer değiştirir → 3 2 1 5 7 9 6, q = 3.",
   }),
   mcq({
     id: "alg-115",
     groupId: "alg-g4",
     topic: "quick",
     prompt:
-      "Quicksort sol alt diziye (A[1..p−1]) devam ediyor. Bu alt diziye de son elemanı pivot alan Lomuto bölümlemesi uygulanınca tüm dizi nasıl görünür?",
-    options: ["1 2 3 5 6 9 7", "2 1 3 5 6 7 9", "5 2 1 3 6 9 7", "1 2 3 5 6 7 9", "2 1 3 5 6 9 7"],
+      "Quicksort sol alt diziye (A[0..q − 1]) devam ediyor. Bu alt diziye de aynı bölümleme uygulanınca tüm dizi nasıl görünür?",
+    options: ["2 1 3 5 7 9 6", "1 2 3 5 6 7 9", "3 2 1 5 7 9 6", "2 3 1 5 7 9 6", "1 2 3 5 7 9 6"],
     answer: "E",
     explanation:
-      "Sol alt dizi 5 2 1 3, pivot 3. 2 ile 5, sonra 1 ile 5 yer değiştirir → 2 1 5 3; pivot A[3] = 5 ile yer değiştirir → 2 1 3 5. Tüm dizi: 2 1 3 5 6 9 7.",
+      "Sol alt dizi 3 2 1, pivot 3. 2 ve 1 pivottan küçük, yerlerinde kalır (i = 2). Sonunda pivot A[0] ile A[2] = 1 yer değiştirir → 1 2 3. Tüm dizi: 1 2 3 5 7 9 6. Pivot alt dizinin en büyüğü olduğu için bölünme dengesiz.",
   }),
   mcq({
     id: "alg-116",
     groupId: "alg-g4",
     topic: "dogrusal-siralama",
-    prompt: "Bu grubun ilk sorusundaki sol alt dizinin elemanlarına (5, 2, 1, 3) counting sort uygulanıyor, k = 5. Kümülatif sayma dizisi C[0..5] nedir?",
+    prompt: "Bu grubun ilk sorusundaki bölümlemeden sonra A[0..q] aralığındaki elemanlara (3, 2, 1, 5) counting sort uygulanıyor, k = 5. Kümülatif sayma dizisi B[0..5] nedir?",
     options: ["0 1 1 1 0 1", "0 1 2 3 3 4", "1 2 3 4 4 5", "0 1 2 3 4 5", "4 3 3 2 1 0"],
     answer: "B",
-    explanation: "Frekans C[0..5] = 0 1 1 1 0 1; kümülatif 0 1 2 3 3 4.",
+    explanation: "Frekans B[0..5] = 0 1 1 1 0 1; kümülatif 0 1 2 3 3 4.",
   }),
   mcq({
     id: "alg-117",
@@ -467,10 +478,11 @@ export const algoritmaQuestions: McqQuestion[] = [
     id: "alg-118",
     groupId: "alg-g5",
     topic: "dongu",
-    prompt: "Aşağıdaki kod n = 64 için çalışınca döngü gövdesi kaç kez çalışır? Bu sayıya t de.",
-    code: `i = 1
-while (i <= n)
-    i = i * 2`,
+    prompt: "Yukarıdaki kod n = 64 için çalışınca döngü gövdesi kaç kez çalışır? Bu sayıya t de.",
+    code: `int i = 1;
+while (i <= n) {
+    i = i * 2;
+}`,
     options: ["6", "8", "32", "7", "64"],
     answer: "D",
     explanation: "i = 1, 2, 4, 8, 16, 32, 64 için gövde çalışır → 7 kez.",
@@ -522,9 +534,11 @@ while (i <= n)
   mcq({
     id: "alg-203",
     topic: "dongu",
-    prompt: "Aşağıdaki kodun çalışma süresi nedir?",
-    code: `for (i = n; i >= 1; i = i / 2)
-    x = x + 1`,
+    prompt: "Yukarıdaki kodun çalışma süresi nedir?",
+    code: `int x = 0;
+for (int i = n; i >= 1; i = i / 2) {
+    x = x + 1;
+}`,
     options: ["Θ(n)", "Θ(n lg n)", "Θ(n²)", "Θ(1)", "Θ(lg n)"],
     answer: "E",
     explanation: "i her adımda yarıya iner: n, n/2, n/4, …, 1 → ⌊lg n⌋ + 1 adım.",
@@ -564,7 +578,7 @@ while (i <= n)
   mcq({
     id: "alg-208",
     topic: "heap",
-    prompt: "1 tabanlı max-heap 16 14 10 8 7 9 3'e 15 ekleniyor (Insert). Heap'in yeni hâli nedir?",
+    prompt: "Max-heap 16 14 10 8 7 9 3'e 15 ekleniyor (Insert). Heap'in yeni hâli nedir?",
     options: [
       "16 14 10 8 7 9 3 15",
       "16 15 14 10 9 8 7 3",
@@ -573,7 +587,7 @@ while (i <= n)
       "16 15 10 14 7 9 3 8",
     ],
     answer: "E",
-    explanation: "15, A[8]'e eklenir; ebeveyni A[4] = 8 ile, sonra A[2] = 14 ile yer değiştirir; 16'dan küçük olduğu için durur.",
+    explanation: "15 sona, A[7]'ye eklenir; ebeveyni A[3] = 8 ile, sonra A[1] = 14 ile yer değiştirir; A[0] = 16'dan küçük olduğu için durur.",
   }),
   mcq({
     id: "alg-209",
@@ -604,7 +618,7 @@ while (i <= n)
     id: "alg-301",
     groupId: "alg-g6",
     topic: "dongu",
-    prompt: "x = 0 ile başlayan aşağıdaki kod n = 8 için çalışınca x kaç olur? Bu sayıya m de.",
+    prompt: "Yukarıdaki kod n = 8 için çalışınca x kaç olur? Bu sayıya m de.",
     code: LOOP_LOG,
     options: ["8", "24", "64", "32", "36"],
     answer: "D",
@@ -652,7 +666,7 @@ while (i <= n)
     id: "alg-306",
     groupId: "alg-g7",
     topic: "merge",
-    prompt: "c önceki sorunun cevabı olmak üzere, birleştirme sonundaki sıralı dizinin c. elemanı (1 tabanlı) nedir?",
+    prompt: "c önceki sorunun cevabı olmak üzere, birleştirme sonundaki sıralı dizide baştan c. sıradaki eleman nedir?",
     options: ["3", "6", "7", "2", "9"],
     answer: "B",
     explanation: "Sıralı dizi 1 2 3 6 7 9; 4. eleman 6.",
@@ -667,7 +681,7 @@ while (i <= n)
     options: ["9 7 4 2 1 5", "9 5 7 2 1 4", "7 9 5 2 1 4", "9 7 5 2 1 4", "9 7 5 4 2 1"],
     answer: "D",
     explanation:
-      "i = 3: 4 ile 5 → 2 7 5 9 1 4. i = 2: 7 ile 9 → 2 9 5 7 1 4. i = 1: 2 ile 9, sonra 2 ile 7 → 9 7 5 2 1 4.",
+      "i = 2: 4 ile 5 → 2 7 5 9 1 4. i = 1: 7 ile 9 → 2 9 5 7 1 4. i = 0: 2 ile 9, sonra 2 ile 7 → 9 7 5 2 1 4.",
   }),
   mcq({
     id: "alg-308",
@@ -682,27 +696,27 @@ while (i <= n)
     id: "alg-309",
     groupId: "alg-g8",
     topic: "heap",
-    prompt: "Önceki sorudaki heap'te A[2]'nin çocukları hangi değerlerdir?",
+    prompt: "Önceki sorudaki heap'te A[1]'in çocukları hangi değerlerdir?",
     options: ["5 ve 2", "4 ve 5", "1 ve 2", "Çocuğu yoktur", "2 ve 1"],
     answer: "E",
-    explanation: "A[2] = 4'ün çocukları A[4] = 2 ve A[5] = 1.",
+    explanation: "A[1] = 4'ün çocukları A[2·1 + 1] = A[3] = 2 ve A[2·1 + 2] = A[4] = 1.",
   }),
   mcq({
     id: "alg-310",
     groupId: "alg-g8",
     topic: "quick",
     prompt:
-      "ExtractMax sonrası elde edilen heap dizisine (aynı sırayla) son elemanı pivot alan Lomuto bölümlemesi uygulanıyor. Sonuç ve pivotun konumu (1 tabanlı) nedir?",
+      "ExtractMax sonrası elde edilen heap dizisine (aynı sırayla) Lomuto bölümlemesi (pivot ilk eleman) uygulanıyor. Sonuç ve pivotun indeksi nedir?",
     options: [
-      "1 4 5 2 7, pivot 5. konumda",
-      "4 5 2 1 7, pivot 4. konumda",
-      "1 4 5 2 7, pivot 1. konumda; bu en kötü bölünmedir",
-      "1 2 4 5 7, pivot 1. konumda",
+      "1 4 5 2 7, pivot 0. indekste",
+      "4 5 2 1 7, pivot 4. indekste",
+      "1 4 5 2 7, pivot 4. indekste; bu en kötü bölünmedir",
+      "1 2 4 5 7, pivot 4. indekste",
       "7 4 5 2 1, pivot yer değiştirmez",
     ],
     answer: "C",
     explanation:
-      "Pivot 1; hiçbir eleman 1'den küçük ya da eşit değil, pivot A[1] = 7 ile yer değiştirir → 1 4 5 2 7. Bir taraf boş, diğerinde n − 1 eleman: quicksort'un en kötü bölünmesi.",
+      "Pivot 7. Bütün elemanlar 7'den küçük olduğu için her biri yerinde kalır, i = 4 olur; sonunda pivot A[0] ile A[4] = 1 yer değiştirir → 1 4 5 2 7. Solda n − 1 eleman var, sağ taraf boş: quicksort'un en kötü bölünmesi.",
   }),
 
   // -------------------------------------------------------------------------
@@ -738,20 +752,20 @@ while (i <= n)
     prompt: "3 9 2 1 4 5 dizisine BuildHeap (max-heap) uygulanınca hangi heap çıkar?",
     options: ["9 3 5 1 4 2", "9 5 4 3 1 2", "9 4 5 1 3 2", "9 4 5 3 1 2", "5 9 4 1 3 2"],
     answer: "C",
-    explanation: "i = 3: 2 ile 5 → 3 9 5 1 4 2. i = 2: değişmez. i = 1: 3 ile 9, sonra 3 ile 4 → 9 4 5 1 3 2.",
+    explanation: "i = 2: 2 ile 5 → 3 9 5 1 4 2. i = 1: değişmez. i = 0: 3 ile 9, sonra 3 ile 4 → 9 4 5 1 3 2.",
   }),
   mcq({
     id: "alg-405",
     topic: "heap",
-    prompt: "1 tabanlı max-heap 16 14 10 8 7 9 3 2 4 1'de 9. elemanın ebeveyni ve 3. elemanın sol çocuğu hangi değerlerdir?",
+    prompt: "Max-heap A = 16 14 10 8 7 9 3 2 4 1'de (indeks 0'dan) A[8]'in ebeveyni ve A[2]'nin sol çocuğu hangi değerlerdir?",
     options: ["8 ve 9", "7 ve 9", "8 ve 3", "14 ve 9", "2 ve 3"],
     answer: "A",
-    explanation: "Ebeveyn ⌊9/2⌋ = 4 → 8. Sol çocuk 2 · 3 = 6 → 9.",
+    explanation: "A[8]'in ebeveyni A[(8 − 1) / 2] = A[3] = 8. A[2]'nin sol çocuğu A[2·2 + 1] = A[5] = 9.",
   }),
   mcq({
     id: "alg-406",
     topic: "dogrusal-siralama",
-    prompt: "3 1 3 0 2 dizisine counting sort uygulanıyor (k = 3). Kümülatif sayma dizisi C[0..3] nedir?",
+    prompt: "3 1 3 0 2 dizisine counting sort uygulanıyor (k = 3). Kümülatif sayma dizisi B[0..3] nedir?",
     options: ["1 1 1 2", "1 2 3 5", "0 1 2 3", "1 2 3 4", "2 3 4 5"],
     answer: "B",
     explanation: "Frekans 1 1 1 2, kümülatif 1 2 3 5. Sonuç 0 1 2 3 3.",
@@ -843,10 +857,11 @@ while (i <= n)
   mcq({
     id: "alg-416",
     topic: "dongu",
-    prompt: "Aşağıdaki döngüde while koşulu kaç kez test edilir?",
-    code: `i = 1
-while (i <= n)
-    i = i + 1`,
+    prompt: "Yukarıdaki döngüde while koşulu kaç kez test edilir?",
+    code: `int i = 1;
+while (i <= n) {
+    i = i + 1;
+}`,
     options: ["n − 1", "n", "n + 1", "2n", "lg n"],
     answer: "C",
     explanation: "i = 1..n için koşul doğru çıkar, i = n + 1 iken bir kez daha test edilir ve döngü biter: n + 1.",

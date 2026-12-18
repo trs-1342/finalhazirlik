@@ -9,7 +9,7 @@ import type { AnswerState, Attempt, AttemptSummary, CourseId, Question, TestSett
 export function defaultSettings(course: CourseId, topics: string[]): TestSettings {
   return {
     topics,
-    count: course === "algoritma" ? 20 : 8,
+    count: course === "algoritma" ? 20 : 10,
     includeMcq: true,
     includeOpen: course === "nyp",
     includeLinked: true,

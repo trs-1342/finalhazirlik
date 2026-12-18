@@ -101,11 +101,18 @@ function GroupHeader({ block, start }: { block: string[]; start: number }) {
 function QuestionPrint({ q, n, lines, showPoints }: { q: Question; n: number; lines?: number; showPoints: boolean }) {
   return (
     <div className="p-q">
+      {/* Kod sorunun üstünde: önce numara ve kod, sonra soru metni. */}
+      {q.code ? (
+        <div className="p-qcode">
+          <span className="p-qnum">{n}.</span>
+          <pre>{q.code}</pre>
+        </div>
+      ) : null}
       <p className="p-qtext">
-        <span className="p-qnum">{n}.</span> {q.prompt}
+        {!q.code && <span className="p-qnum">{n}. </span>}
+        {q.prompt}
         {showPoints && q.kind === "open" && q.points ? ` (${q.points} puan)` : ""}
       </p>
-      {q.code && <pre>{q.code}</pre>}
       {q.kind === "mcq" ? (
         <div className={`p-opts ${q.options.every((o) => o.length <= 18) ? "short" : ""}`}>
           {q.options.map((o, i) => (

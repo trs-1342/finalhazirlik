@@ -21,3 +21,16 @@ export function open(
 ): OpenQuestion {
   return { ...q, kind: "open", course };
 }
+
+/**
+ * Doğru şıkkı ilk sırada yazılmış soruda doğru şıkkı id'ye göre sabit bir
+ * yere taşır; böylece kâğıtta cevaplar A'da toplanmaz ve her derlemede aynı kalır.
+ */
+export function spreadAnswer(q: McqQuestion): McqQuestion {
+  let h = 0;
+  for (const ch of q.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const target = h % q.options.length;
+  const options = [...q.options];
+  [options[q.answer], options[target]] = [options[target], options[q.answer]];
+  return { ...q, options, answer: target };
+}
