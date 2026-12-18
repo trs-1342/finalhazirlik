@@ -3,7 +3,7 @@
 export const SITE = {
   name: "Final Hazırlık",
   tagline: "Konunu seç, kendini dene, kâğıda dök.",
-  url: "https://final.vercel.app",
+  url: "https://finalhazirlik.vercel.app",
 };
 
 /**

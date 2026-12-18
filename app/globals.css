@@ -101,6 +101,9 @@ h3 { font-size: 1rem; margin: 0 0 6px; }
   box-shadow: var(--shadow);
 }
 .stack { display: grid; gap: 12px; }
+/* Izgara/flex çocukları uzun kodla genişleyip sayfayı yana kaydırmasın. */
+.stack > *, .options > *, .grid-2 > *, .card, .option > * { min-width: 0; }
+.shell { overflow-wrap: anywhere; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .row.between { justify-content: space-between; }
 .grid-2 { display: grid; gap: 12px; }
@@ -176,7 +179,10 @@ pre.code {
   font-family: var(--mono); font-size: calc(0.82rem * var(--scale)); line-height: 1.5;
   background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm);
   padding: 12px; margin: 0 0 12px; overflow-x: auto; white-space: pre; tab-size: 4;
+  max-width: 100%; overflow-wrap: normal;
 }
+/* Grup kutusundaki metin (tablo, graf tarifi) telefonda satıra sığsın. */
+.group-box pre.code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .options { display: grid; gap: 8px; }
 .option {

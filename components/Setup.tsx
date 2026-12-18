@@ -111,7 +111,7 @@ export function Setup() {
             checked={s.includeLinked}
             onChange={(v) => update({ includeLinked: v })}
             title="Bağlantılı sorular"
-            desc={`Bir sorunun cevabı sonrakinin girdisi. Bu gruplar hep bütün ve sırayla gelir (${linkedCount} grup uygun).`}
+            desc={`Aynı koda, tabloya ya da grafa bağlı soru grupları; bazılarında bir cevap sonrakinin girdisi. Gruplar hep bütün ve sırayla gelir (${linkedCount} grup uygun).`}
           />
         </section>
 

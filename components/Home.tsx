@@ -120,7 +120,7 @@ function CourseCard({ id, onPick }: { id: CourseId; onPick: () => void }) {
       <span className="name">{c.name}</span>
       <span className="small muted">{c.examNote}</span>
       <span className="small" style={{ marginTop: 6 }}>
-        {qs.length} soru · {mcq} test, {qs.length - mcq} klasik
+        {qs.length} soru · {qs.length - mcq > 0 ? `${mcq} test, ${qs.length - mcq} klasik` : "hepsi test"}
       </span>
     </button>
   );

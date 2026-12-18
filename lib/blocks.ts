@@ -131,7 +131,10 @@ export function replaceBlock(
   const kind = getQuestion(current[0])?.kind;
   const score = (u: string[]) => {
     const q = getQuestion(u[0]);
-    return (q?.topic === topic ? 2 : 0) + (u.length === current.length ? 2 : 0) + (q?.kind === kind ? 1 : 0);
+    // Önce aynı büyüklük (soru sayısı değişmesin: grup yerine grup gelir),
+    // sonra aynı konu, sonra aynı tür; büyüklük tutmazsa en yakını.
+    const sizeGap = Math.abs(u.length - current.length);
+    return (sizeGap === 0 ? 8 : -sizeGap) + (q?.topic === topic ? 2 : 0) + (q?.kind === kind ? 1 : 0);
   };
   const best = Math.max(...pool.map(score));
   const candidates = pool.filter((u) => score(u) === best);
