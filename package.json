@@ -1,0 +1,30 @@
+{
+  "name": "finalhazirlik",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Algoritma ve NYP finallerine hazırlanan öğrenciler için mobil odaklı test sitesi",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "check:data": "node --experimental-strip-types --no-warnings scripts/check-data.ts",
+    "lint": "tsc --noEmit",
+    "check:combos": "node --experimental-strip-types --no-warnings scripts/check-combos.ts",
+    "test": "npm run check:data && npm run check:combos && npm run test:ui",
+    "test:ui": "node scripts/ui-test/build.mjs && node scripts/ui-test/run.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.3"
+  },
+  "type": "module"
+}

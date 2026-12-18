@@ -1,0 +1,11 @@
+{
+  "name": "Final Hazırlık",
+  "short_name": "Final Hazırlık",
+  "description": "Algoritma ve NYP finallerine hazırlık testleri",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#141414",
+  "lang": "tr",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
